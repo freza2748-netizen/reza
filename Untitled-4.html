@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Wisata Kota Bandung</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        #map {
+            height: 100vh;
+            width: 100%;
+            /* Border baru */
+            border: 5px solid #00060c;
+            border-radius: 15px;
+        }
+        
+        .info-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1000;
+            font-size: 12px;
+            pointer-events: none;
+        }
+        
+        .custom-control {
+            background: rgb(18, 18, 18);
+            padding: 5px;
+            border-radius: 15px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div class="info-panel">
+        <strong>Selamat Datang di Peta Wisata Kota Bandung</strong><br>
+        Geser dan zoom untuk menjelajahi peta
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. INISIALISASI PETA (KOORDINAT & ZOOM)
+        // ==========================================
+        var map = L.map('map').setView([-6.9146, 107.6098], 13);
+        // KOORDINAT: Gedung Sate, Bandung
+        // ZOOM: 13 (0 = dunia, 18 = sangat dekat)
+        
+        // ==========================================
+        // 2. TAMBAHKAN BASEMAP (PETA DASAR)
+        // ==========================================
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 19
+        }).addTo(map);
+        
+        // ==========================================
+        // 3. TAMBAHKAN SCALE BAR (SKALA PETA)
+        // ==========================================
+        L.control.scale({
+            metric: true,
+            imperial: false,
+            position: 'bottomright'
+        }).addTo(map);
+        
+        // ==========================================
+        // 4. TAMBAHKAN MARKER CONTOH
+        // ==========================================
+        
+        var marker1 = L.marker([-6.920928634920526, 107.60910602689621]).addTo(map);
+        marker1.bindPopup('<b>Gedung Merdeka</b><br>Bandung, Jawa Barat');
+
+        var marker2 = L.marker([-6.835423640065919, 107.67659203353934]).addTo(map);
+        marker2.bindPopup('<b>Bukit Maroko Bandung</b><br/>Tempat yang terkenal dengan pemandangannya');
+
+        var marker3 = L.marker([-6.8984920279232425, 107.6077707864653]).addTo(map);
+        marker3.bindPopup('<b>Taman Film</b><br>Bandung, Jawa Barat');
+
+        var marker4 = L.marker([-6.920928634920526, 107.60910602689621]).addTo(map);
+        marker4.bindPopup('<b>Gedung Merdeka</b><br>Bandung, Jawa Barat');
+        
+        // ==========================================
+        // 5. TAMBAHKAN 3 MARKER BARU
+        // ==========================================
+        
+        var marker5 = L.marker([-6.8482889248431205, 107.62596928643131]).addTo(map);
+        marker5.bindPopup('<b>Dago Dreampark</b><br>Tempat wisata outdorr cocok untuk keluaraga.');
+
+        var marker6 = L.marker([-6.83280921051619, 107.6055861134531]).addTo(map);
+        marker6.bindPopup('<b>Farm House</b><br>Tempat wisata untuk anak-anak dan khas dengan susu murni lembang.');
+
+        var marker7 = L.marker([-6.910987331520015, 107.6133067134102]).addTo(map);
+        marker7.bindPopup('<b>Taman lalu lintas</b><br>Taman rekreasi dengan taman lalu lintas yang mengajarkan keamanan bagi anak.');
+        
+        // ==========================================
+        // 6. TAMBAHKAN LAYER CONTROL
+        // ==========================================
+        var baseMaps = {
+            "Street Map": L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png')
+        };
+        
+        var overlayMaps = {
+            "Marker": marker
+        };
+        
+        L.control.layers(baseMaps, overlayMaps).addTo(map);
+        
+        console.log('Peta berhasil dimuat!');
+    </script>
+</body>
+</html>
